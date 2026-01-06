@@ -1,10 +1,11 @@
 import { memo } from "react";
 import { Habit } from "@/hooks/useHabits";
-import { HabitStats } from "@/utils/habitStats";
+import { HabitStats, WeeklyStats } from "@/utils/habitStats";
 
 interface HabitStatsPanelProps {
   habits: Habit[];
   stats: HabitStats[];
+  weeklyStats: WeeklyStats[];
   viewMode: "single" | "multi";
   onSwitchToHabit: (id: string) => void;
 }
@@ -12,6 +13,7 @@ interface HabitStatsPanelProps {
 function HabitStatsPanelComponent({
   habits,
   stats,
+  weeklyStats,
   viewMode,
   onSwitchToHabit,
 }: HabitStatsPanelProps) {
@@ -29,6 +31,7 @@ function HabitStatsPanelComponent({
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3">
         {habits.map((habit, index) => {
           const habitStat = stats.find((s) => s.habitId === habit.id);
+          const weeklyStat = weeklyStats.find((s) => s.habitId === habit.id);
 
           return (
             <div
@@ -54,12 +57,24 @@ function HabitStatsPanelComponent({
                   {habit.title || `Habit ${index + 1}`}
                 </p>
 
-                <div className="flex items-center gap-3 text-xs text-gray-600">
-                  {/* Completion rate */}
+                <div className="flex items-center gap-2 text-xs text-gray-600 flex-wrap">
+                  {/* Year completion rate */}
                   <span className="flex items-center gap-1">
                     <span className="font-semibold">
                       {habitStat?.completionRate || 0}%
                     </span>
+                    <span className="text-gray-400">year</span>
+                  </span>
+
+                  {/* Divider */}
+                  <span className="text-gray-300">|</span>
+
+                  {/* Week completion rate */}
+                  <span className="flex items-center gap-1">
+                    <span className="font-semibold">
+                      {weeklyStat?.weekCompletionRate || 0}%
+                    </span>
+                    <span className="text-gray-400">week</span>
                   </span>
 
                   {/* Divider */}
