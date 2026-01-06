@@ -8,12 +8,7 @@ import {
   copyHabitData as copyData,
   migrateLocalStorageData as migrateData,
 } from "@/utils/dataMigration";
-import {
-  calculateHabitStats,
-  HabitStats,
-  calculateWeeklyStats,
-  WeeklyStats,
-} from "@/utils/habitStats";
+import { calculateHabitStats, HabitStats } from "@/utils/habitStats";
 
 export type ViewMode = "single" | "multi";
 
@@ -73,16 +68,6 @@ export function useCalendarLogic() {
       return calculateHabitStats(habit.id, dates, selectedYear);
     });
   }, [viewMode, habits, multiHabitDatesMap, selectedYear, getDateStringsForHabit]);
-
-  // Calculate weekly stats for all habits (for multi-habit view)
-  const weeklyStats = useMemo<WeeklyStats[]>(() => {
-    if (viewMode !== "multi") return [];
-
-    return habits.map((habit) => {
-      const dates = getDateStringsForHabit(habit.id);
-      return calculateWeeklyStats(habit.id, dates);
-    });
-  }, [viewMode, habits, multiHabitDatesMap, getDateStringsForHabit]);
 
   // Create a Set of selected dates for fast lookup
   const selectedDatesSet = useMemo(() => {
@@ -274,7 +259,6 @@ export function useCalendarLogic() {
     setViewMode,
     multiHabitDatesMap,
     habitStats,
-    weeklyStats,
 
     // Loading & Errors
     loading,

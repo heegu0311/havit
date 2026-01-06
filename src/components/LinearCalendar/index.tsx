@@ -32,7 +32,6 @@ export default function LinearCalendar() {
     setViewMode,
     multiHabitDatesMap,
     habitStats,
-    weeklyStats,
 
     // Loading & Errors
     loading,
@@ -127,7 +126,6 @@ export default function LinearCalendar() {
       <HabitStatsPanel
         habits={habits}
         stats={habitStats}
-        weeklyStats={weeklyStats}
         viewMode={viewMode}
         onSwitchToHabit={switchToSingleHabit}
       />
