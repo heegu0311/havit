@@ -58,7 +58,7 @@ function HabitStatsPanelComponent({
                   {/* Completion rate */}
                   <span className="flex items-center gap-1">
                     <span className="font-semibold">
-                      {habitStat?.completionRate.toFixed(1) || 0}%
+                      {habitStat?.completionRate || 0}%
                     </span>
                   </span>
 

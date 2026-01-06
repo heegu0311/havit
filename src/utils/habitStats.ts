@@ -8,6 +8,7 @@
  */
 export function getEligibleDaysCount(year: number): number {
   const today = new Date();
+  today.setHours(0, 0, 0, 0); // Normalize to midnight to prevent off-by-one errors
   const currentYear = today.getFullYear();
 
   // If the year is in the future, return 0
@@ -56,8 +57,8 @@ export function calculateCompletionRate(dates: string[], year: number): number {
   const completedDays = yearDates.length;
   const rate = (completedDays / eligibleDays) * 100;
 
-  // Round to 1 decimal place
-  return Math.round(rate * 10) / 10;
+  // Round to integer
+  return Math.round(rate);
 }
 
 /**
