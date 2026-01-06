@@ -81,11 +81,13 @@ export function WeeklyCalendarModal({
   if (isMobile) {
     return (
       <Sheet open={isOpen} onOpenChange={onClose}>
-        <SheetContent side="bottom" className="h-[80vh]">
-          <SheetHeader>
+        <SheetContent side="bottom" className="max-h-[85vh] px-4 pb-6">
+          <SheetHeader className="pb-4">
             <SheetTitle>주간 보기</SheetTitle>
           </SheetHeader>
-          <div className="mt-4">{content}</div>
+          <div className="overflow-y-auto max-h-[calc(85vh-80px)]">
+            {content}
+          </div>
         </SheetContent>
       </Sheet>
     );

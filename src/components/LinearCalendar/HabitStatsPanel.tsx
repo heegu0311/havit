@@ -95,9 +95,6 @@ function HabitStatsPanelComponent({
                   {/* Divider */}
                   <span className="text-gray-300">|</span>
 
-                  {/* Divider */}
-                  <span className="text-gray-300">|</span>
-
                   {/* Streak */}
                   <span className="flex items-center gap-1">
                     <span className="font-semibold">
