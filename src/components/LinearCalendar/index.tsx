@@ -128,6 +128,7 @@ export default function LinearCalendar() {
         stats={habitStats}
         viewMode={viewMode}
         onSwitchToHabit={switchToSingleHabit}
+        multiHabitDatesMap={multiHabitDatesMap}
       />
 
       <CalendarHeader
