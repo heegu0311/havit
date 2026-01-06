@@ -53,14 +53,11 @@ function HabitStatsPanelComponent({
         datesMap={multiHabitDatesMap}
       />
 
-      <p className="text-sm text-gray-600 mb-3 font-medium">
-        Habit Overview:
-      </p>
+      <p className="text-sm text-gray-600 mb-3 font-medium">Habit Overview:</p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3">
         {habits.map((habit, index) => {
           const habitStat = stats.find((s) => s.habitId === habit.id);
-          const weeklyStat = weeklyStats.find((s) => s.habitId === habit.id);
 
           return (
             <div
@@ -97,14 +94,6 @@ function HabitStatsPanelComponent({
 
                   {/* Divider */}
                   <span className="text-gray-300">|</span>
-
-                  {/* Week completion rate */}
-                  <span className="flex items-center gap-1">
-                    <span className="font-semibold">
-                      {weeklyStat?.weekCompletionRate || 0}%
-                    </span>
-                    <span className="text-gray-400">week</span>
-                  </span>
 
                   {/* Divider */}
                   <span className="text-gray-300">|</span>
