@@ -32,6 +32,7 @@ export default function LinearCalendar() {
     setViewMode,
     multiHabitDatesMap,
     habitStats,
+    weeklyStats,
 
     // Loading & Errors
     loading,
@@ -126,8 +127,10 @@ export default function LinearCalendar() {
       <HabitStatsPanel
         habits={habits}
         stats={habitStats}
+        weeklyStats={weeklyStats}
         viewMode={viewMode}
         onSwitchToHabit={switchToSingleHabit}
+        multiHabitDatesMap={multiHabitDatesMap}
       />
 
       <CalendarHeader
@@ -193,7 +196,7 @@ export default function LinearCalendar() {
           viewMode === "multi"
             ? Array.from(multiHabitDatesMap.values()).reduce(
                 (sum, dates) => sum + dates.length,
-                0
+                0,
               )
             : selectedDatesCount
         }
